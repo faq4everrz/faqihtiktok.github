@@ -1,0 +1,21 @@
+*WEB PAKAI VERCEL 100% GRATIS*
+
+1. ketik di addres bar chrome
+2. ketik github.com
+3. daftar/login menggunakan akun google/email
+4. klik icon profil lalu pergi/klik ke bagian repository
+5. lalu klik new
+6. lalu isi nama repositori terserah kalian, isi deskripsi nya seterah kalian, pilih publik atau private gua saranin private biar full source kalian ga bisa di ambil karna kalo publik source kalian ter publik juga. 
+7. centang tambahkan readme
+8. langsung klik buat repositori
+9. setelah itu klik titik 3 di samping tombol code, terus pilih unggah atau upload, upload file satu persatu file nya yang kalian download dari lynk id gua. 
+9. kalo semua nya dah diupload kita ke web satu lagi. 
+
+*VERCEL WEB*
+
+1. kalian ketik vercel.com
+2. login atau daftar pakai akun github kalian yang tadi pilih lewat github jangan google. 
+3. setelah berhasil masuk kalian klik tombol "+" di pojok kanan atas terus klik projeck, terus kalian pilih nama repositori kalian yang tadi di github apa, terus klik import. 
+4. lalu klik deploy
+
+#sudah segitu doang instalasi nya, semua nya gratis. 

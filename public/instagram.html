@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Unduh gambar dan video Instagram dalam kualitas tinggi secara cepat, mudah, dan gratis">
+<title>Instagram Downloader - Unduh Media Instagram</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" as="style">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1185525742128830"
+     crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --primary-color: #fe4fa1;
+            --secondary-color: #ebebfc;
+            --text-color: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.15);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            --border: rgba(255, 255, 255, 0.2);
+            --error-bg: rgba(255, 107, 107, 0.2);
+            --error-border: rgba(255, 107, 107, 0.4);
+            --error-text: #ff6b6b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f44663 0%, #a24b82 25%, #53173d 50%, #611f55 75%, #fe4fbe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin: 40px 0;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo {
+            font-size: clamp(2.5rem, 6vw, 3.2rem);
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff6b6b, #cd4ea1, #d145a7, #ce96b0, #ffeaa7);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textGradient 4s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        @keyframes textGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 400;
+            max-width: 600px;
+            margin: 15px auto 20px;
+        }
+
+        .donate-btn {
+            padding: 10px 20px;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(45deg, #ff6b6b, #cd4e8b);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .donate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .donate-btn:focus-visible {
+            outline: 3px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        .main-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: clamp(20px, 5vw, 30px);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            animation: fadeInUp 1s ease-out 0.2s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .main-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            animation: shimmer 4s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .input-field {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px 20px;
+            font-size: 1rem;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-color);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-field::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .input-field:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(254, 79, 199, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .paste-btn {
+            padding: 15px 20px;
+            font-size: 1rem;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(45deg, #fe4fd8, #fe007b);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .paste-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(79, 172, 254, 0.3);
+        }
+
+        .download-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 172, 254, 0.3);
+        }
+
+        .download-btn:active {
+            transform: translateY(0);
+        }
+
+        .download-btn.loading {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid var(--text-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .progress-bar {
+            display: none;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            width: 0;
+            height: 100%;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .error-message {
+            display: none;
+            background: var(--error-bg);
+            border: 1px solid var(--error-border);
+            color: var(--error-text);
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 0.9rem;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .results {
+            display: none;
+            margin-top: 30px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .video-info {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+
+        .video-details {
+            text-align: center;
+        }
+
+        .video-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .author-name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .download-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .download-option {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .download-option:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .option-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .option-desc {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .download-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .download-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(79, 172, 254, 0.3);
+        }
+
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-100px) scale(1.2); opacity: 0; }
+        }
+
+        /* Donation Popup Styles */
+        .donate-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .donate-modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .donate-content {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: clamp(15px, 4vw, 20px);
+            max-width: clamp(300px, 80vw, 400px);
+            width: 100%;
+            text-align: center;
+            box-shadow: var(--shadow);
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        .donate-content img {
+            width: clamp(150px, 50vw, 200px);
+            height: clamp(150px, 50vw, 200px);
+            margin: 0 auto 15px;
+            border-radius: 10px;
+            border: 2px solid var(--primary-color);
+        }
+
+        .donate-content h3 {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .donate-content p {
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .donate-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .close-btn, .qr-download-btn {
+            padding: 10px 20px;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .close-btn {
+            background: linear-gradient(45deg, #ff6b6b, #cd4e9a);
+        }
+
+        .qr-download-btn {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .close-btn:hover, .qr-download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(79, 172, 254, 0.3);
+        }
+
+        .close-btn:focus-visible, .qr-download-btn:focus-visible {
+            outline: 3px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .logo {
+                font-size: 2.5rem;
+            }
+
+            .main-card {
+                padding: 20px;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            .download-options {
+                grid-template-columns: 1fr;
+            }
+
+            .donate-content {
+                max-width: 90%;
+                padding: 15px;
+            }
+
+            .donate-content img {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .input-field, .paste-btn, .donate-btn {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+            }
+
+            .download-btn {
+                padding: 12px;
+                font-size: 1rem;
+            }
+
+            .video-title {
+                font-size: 1rem;
+            }
+
+            .donate-content h3 {
+                font-size: 1.2rem;
+            }
+
+            .donate-content p {
+                font-size: 0.9rem;
+            }
+
+            .donate-content img {
+                width: 120px;
+                height: 120px;
+            }
+
+            .close-btn, .qr-download-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Accessibility */
+        .input-field:focus-visible,
+        .paste-btn:focus-visible,
+        .download-btn:focus-visible,
+        .download-link:focus-visible,
+        .donate-btn:focus-visible,
+        .close-btn:focus-visible,
+        .qr-download-btn:focus-visible {
+            outline: 3px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 6rem 2rem 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        /* Loader overlay full screen */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backdrop-filter: blur(5px);
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        /* Loader animation */
+        .three-body {
+            --uib-size: 35px;
+            --uib-speed: 0.8s;
+            --uib-color: #d33f9d;
+            position: relative;
+            display: inline-block;
+            height: var(--uib-size);
+            width: var(--uib-size);
+            animation: spin78236 calc(var(--uib-speed) * 2.5) infinite linear;
+        }
+
+        .three-body__dot {
+            position: absolute;
+            height: 100%;
+            width: 30%;
+        }
+
+        .three-body__dot:after {
+            content: '';
+            position: absolute;
+            height: 0%;
+            width: 100%;
+            padding-bottom: 100%;
+            background-color: var(--uib-color);
+            border-radius: 50%;
+        }
+
+        .three-body__dot:nth-child(1) {
+            bottom: 5%;
+            left: 0;
+            transform: rotate(60deg);
+            transform-origin: 50% 85%;
+        }
+
+        .three-body__dot:nth-child(1)::after {
+            bottom: 0;
+            left: 0;
+            animation: wobble1 var(--uib-speed) infinite ease-in-out;
+            animation-delay: calc(var(--uib-speed) * -0.3);
+        }
+
+        .three-body__dot:nth-child(2) {
+            bottom: 5%;
+            right: 0;
+            transform: rotate(-60deg);
+            transform-origin: 50% 85%;
+        }
+
+        .three-body__dot:nth-child(2)::after {
+            bottom: 0;
+            left: 0;
+            animation: wobble1 var(--uib-speed) infinite calc(var(--uib-speed) * -0.15) ease-in-out;
+        }
+
+        .three-body__dot:nth-child(3) {
+            bottom: -5%;
+            left: 0;
+            transform: translateX(116.666%);
+        }
+
+        .three-body__dot:nth-child(3)::after {
+            top: 0;
+            left: 0;
+            animation: wobble2 var(--uib-speed) infinite ease-in-out;
+        }
+
+        @keyframes spin78236 {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes wobble1 {
+            0%, 100% { transform: translateY(0%) scale(1); opacity: 1; }
+            50% { transform: translateY(-66%) scale(0.65); opacity: 0.8; }
+        }
+
+        @keyframes wobble2 {
+            0%, 100% { transform: translateY(0%) scale(1); opacity: 1; }
+            50% { transform: translateY(66%) scale(0.65); opacity: 0.8; }
+        }
+
+        #txt-run {
+            color: #d33fa2;
+            font-weight: bold;
+        }
+
+        .bgblue {
+            background: linear-gradient(135deg, #fffffff5, #8a3a5d, #ffffff98);
+            padding: 1px;
+            border-radius: 1.2rem;
+            box-shadow: 0px 1rem 1.5rem -0.9rem #000000e1;
+            max-width: 300px;
+        }
+
+        .card {
+            font-size: 1rem;
+            color: #bec4cf;
+            background: linear-gradient(135deg, #0d1120 0%, #8a3a57 43%, #0d1120 100%);
+            padding: 1.5rem;
+            border-radius: 1.2rem;
+        }
+
+        .cardd-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .comment-card {
+            backdrop-filter: blur(10px);
+            background: linear-gradient(135deg, #0d1120 0%, #8a3a51 43%, #0d1120 100%);
+            border-radius: 20px;
+            padding: 1rem;
+            max-width: 400px;
+            margin: 1rem auto;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.377);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .comment-header img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 0.7rem;
+            border: 2px solid rgba(40,37,37,0.489);
+        }
+
+        .comment-header h4 {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .comment-header span {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .comment-text {
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        .media-image {
+    max-width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    transition: transform 0.3s ease;
+}
+
+.download-option:hover .media-image {
+    transform: scale(1.05);
+}
+        
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div id="loader">
+        <div class="three-body">
+            <div class="three-body__dot"></div>
+            <div class="three-body__dot"></div>
+            <div class="three-body__dot"></div>
+        </div>
+    </div>
+
+    <section>
+        <div class="floating-particles" id="particles"></div>
+        <div class="container">
+<div class="header">
+    <h1 class="logo">
+        <i class="fab fa-instagram"></i> Instagram Downloader
+    </h1>
+    <p class="subtitle">Unduh gambar dan video Instagram dengan <span id="txt-run"></span></p>
+    <button class="donate-btn" id="donateBtn" aria-label="Buka popup donasi">
+        <i class="fas fa-heart"></i> Dukung Kami
+    </button>
+</div>
+    </section>
+    <section>
+        <div class="main-card">
+            <form id="downloadForm">
+                <div class="input-group">
+                   <input
+    type="url"
+    id="instagramUrl"
+    class="input-field"
+    placeholder="Masukkan URL Instagram (contoh: https://www.instagram.com/p/C8z3tYqP123/)"
+    required
+    aria-label="URL Instagram"
+>
+                    <button type="button" class="paste-btn" id="pasteBtn" aria-label="Tempel URL dari clipboard">
+                        <i class="fas fa-paste"></i> Tempel
+                    </button>
+                </div>
+                <button type="submit" class="download-btn" id="downloadBtn">
+                    <span id="btnText">
+                        <i class="fas fa-download"></i> Unduh Sekarang
+                    </span>
+                    <div class="loading-spinner" id="loadingSpinner"></div>
+                </button>
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-bar-fill" id="progressBarFill"></div>
+                </div>
+            </form>
+
+            <div class="error-message" id="errorMessage" role="alert"></div>
+
+            <div class="results" id="results">
+                <div class="video-info" id="videoInfo"></div>
+            </div>
+        </div>
+    </section>
+    <section>
+ <div class="cardd-container">
+    <div class="bgblue">
+        <div class="card">
+            InstaDl sudah kami rilis dari tahun 2024 dan terus dikembangkan. Meskipun sempat berhenti beroperasi beberapa bulan lalu, mulai Juni 2025 kami akan terus mengembangkan InstaDl. ~fauzan dev
+        </div>
+    </div>
+    <div class="bgblue">
+        <div class="card">
+            Mengapa menggunakan InstaDl? Karena kami bebas iklan, memastikan kenyamanan pengguna tanpa gangguan, dan tidak memungut biaya sama sekali. ~fauzan dev
+        </div>
+    </div>
+    <div class="bgblue">
+        <div class="card">
+            InstaDl ringan karena kami menggunakan API pihak ketiga, membuatnya mudah diakses oleh siapa saja dari perangkat apa pun. ~fauzan dev
+        </div>
+    </div>
+    <div class="bgblue">
+        <div class="card">
+            Proses cepat? Ya, InstaDl dioptimalkan untuk unduhan cepat meskipun menggunakan API pihak ketiga. Kami terus berupaya meningkatkan kecepatan. ~fauzan dev
+        </div>
+    </div>
+</div>
+    </section>
+    <section>
+        <div class="cardd-container">
+            <div class="comment-card">
+                <div class="comment-header">
+                    <img src="https://i.pravatar.cc/150?img=29" alt="User">
+                    <div>
+                        <h4>holip</h4>
+                        <span>2 jam lalu</span>
+                    </div>
+                </div>
+                <p class="comment-text">wihh proses nya lumayan cepat yahh ringan</p>
+            </div>
+            <div class="comment-card">
+                <div class="comment-header">
+                    <img src="https://i.pravatar.cc/150?img=8" alt="User">
+                    <div>
+                        <h4>rehan</h4>
+                        <span>5 jam lalu</span>
+                    </div>
+                </div>
+                <p class="comment-text">ringan banget web nya ga ada iklan</p>
+            </div>
+            <div class="comment-card">
+                <div class="comment-header">
+                    <img src="https://i.pravatar.cc/150?img=67" alt="User">
+                    <div>
+                        <h4>rafi</h4>
+                        <span>8 jam lalu</span>
+                    </div>
+                </div>
+                <p class="comment-text">bagus web nya ga berat dan enak buat di hp saya ga banyak iklan</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Popup -->
+    <div class="donate-modal" id="donateModal">
+       <div class="donate-content">
+    <h3>Dukung InstaDl!</h3>
+    <p>Bantu kami menjaga InstaDl tetap cepat, bebas iklan, dan terus berkembang. Donasi Anda membuat perubahan besar!</p>
+    <img src="donate.jpg" alt="Donasi QR Code" id="qrCode">
+    <div class="donate-actions">
+        <button class="qr-download-btn" id="qrDownloadBtn" aria-label="Unduh QR Code">
+            <i class="fas fa-download"></i> Unduh QR
+        </button>
+        <button class="close-btn" id="closeDonateBtn" aria-label="Tutup popup donasi">Tutup</button>
+    </div>
+</div>
+    </div>
+
+    <script>
+        // Particle creation with performance optimization
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = Math.min(20, Math.floor(window.innerWidth / 30));
+            particlesContainer.innerHTML = '';
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 8}s`;
+                particle.style.animationDuration = `${Math.random() * 3 + 5}s`;
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        function sanitizeFileName(name) {
+            return name.replace(/[^\w\s-]/gi, '').replace(/\s+/g, '_').slice(0, 100);
+        }
+
+        function showLoading() {
+            const btn = document.getElementById('downloadBtn');
+            const btnText = document.getElementById('btnText');
+            const spinner = document.getElementById('loadingSpinner');
+            const progressBar = document.getElementById('progressBar');
+
+            btn.classList.add('loading');
+            btnText.style.display = 'none';
+            spinner.style.display = 'block';
+            progressBar.style.display = 'block';
+            updateProgress(10);
+        }
+
+        function updateProgress(progress) {
+            const progressBarFill = document.getElementById('progressBarFill');
+            progressBarFill.style.width = `${Math.min(progress, 100)}%`;
+        }
+
+        function hideLoading() {
+            const btn = document.getElementById('downloadBtn');
+            const btnText = document.getElementById('btnText');
+            const spinner = document.getElementById('loadingSpinner');
+            const progressBar = document.getElementById('progressBar');
+
+            btn.classList.remove('loading');
+            btnText.style.display = 'block';
+            spinner.style.display = 'none';
+            progressBar.style.display = 'none';
+            updateProgress(0);
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            errorDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => errorDiv.style.display = 'none', 5000);
+        }
+
+        function displayResults(data) {
+    const resultsDiv = document.getElementById('results');
+    const videoInfoDiv = document.getElementById('videoInfo');
+    const videoData = data.result;
+
+    videoInfoDiv.innerHTML = `
+        <div class="media-details">
+            <h3 class="media-title">Instagram Media</h3>
+            <div class="media-container">
+                ${data.result.image.length > 0 ? `
+                    <div class="download-options">
+                        ${data.result.image.map((img, index) => `
+                            <div class="download-option">
+                                <div class="option-title"><i class="fas fa-image"></i> Image ${index + 1}</div>
+                                <div class="option-desc">Gambar dalam kualitas terbaik</div>
+                                <img src="/api/proxy?url=${encodeURIComponent(img)}" alt="Instagram Image ${index + 1}" class="media-image" onerror="this.src='https://via.placeholder.com/200x200?text=Image+Preview+Failed'">
+                                <button onclick="downloadFile('${img}', 'zhinsta_image_${index + 1}.jpg')" class="download-link" aria-label="Unduh Gambar ${index + 1}">
+                                    <i class="fas fa-download"></i> Unduh Gambar
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : ''}
+                ${data.result.video.length > 0 ? `
+                    <div class="download-options">
+                        ${data.result.video.map((vid, index) => `
+                            <div class="download-option">
+                                <div class="option-title"><i class="fas fa-video"></i> Video ${index + 1}</div>
+                                <div class="option-desc">Video dalam kualitas terbaik</div>
+                                <button onclick="downloadFile('${vid}', 'zhinsta_video_${index + 1}.mp4')" class="download-link" aria-label="Unduh Video ${index + 1}">
+                                    <i class="fas fa-download"></i> Unduh Video
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : ''}
+            </div>
+        </div>
+    `;
+    resultsDiv.style.display = 'block';
+    resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+      async function downloadFile(url, filename) {
+    try {
+        const response = await fetch(`/api/proxy?url=${encodeURIComponent(url)}&filename=${encodeURIComponent(filename)}`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+
+        if (!response.ok) throw new Error('Gagal mengunduh file: ' + await response.text());
+
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename; // Gunakan nama file dari parameter
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(blobUrl);
+    } catch (error) {
+        console.error('Download error:', error);
+        alert('Gagal mengunduh file: ' + error.message);
+    }
+}
+        async function downloadQRCode() {
+    const qrImage = document.getElementById('qrCode');
+    const url = qrImage.src;
+    const filename = 'instadl_donation_qr.png';
+    try {
+        const response = await fetch(url, { mode: 'cors' });
+        if (!response.ok) throw new Error('Gagal mengunduh QR Code');
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(blobUrl);
+    } catch (error) {
+        showError(`Gagal mengunduh QR Code: ${error.message}`);
+    }
+}
+
+document.getElementById('downloadForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const url = document.getElementById('instagramUrl').value.trim();
+    if (!url) {
+        showError('URL tidak boleh kosong!');
+        return;
+    }
+    if (!url.match(/^https?:\/\/(www\.instagram\.com|instagram\.com)\/(p|reel|stories|tv)\/.+$/)) {
+        showError('URL Instagram tidak valid! Pastikan URL berasal dari instagram.com (contoh: https://www.instagram.com/p/C8z3tYqP123/)');
+        return;
+    }
+
+    document.getElementById('results').style.display = 'none';
+    document.getElementById('errorMessage').style.display = 'none';
+    showLoading();
+
+    const backendUrl = '/api/instagram'; // Adjust if deployed
+    const maxRetries = 2;
+    let attempt = 0;
+
+    while (attempt <= maxRetries) {
+        try {
+            console.log(`Attempt ${attempt + 1}: Fetching ${backendUrl} with URL: ${url}`);
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 15000); // Increased to 15s
+
+            const response = await fetch(backendUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ url }),
+                signal: controller.signal,
+                redirect: 'follow', // Explicitly follow redirects
+            });
+
+            clearTimeout(timeoutId);
+
+            if (!response.ok) {
+                const errorText = await response.text().catch(() => 'Unknown error');
+                console.error(`Fetch failed with status ${response.status}: ${errorText}`);
+                if (response.status === 400) throw new Error('URL tidak boleh kosong!');
+                if (response.status === 404) throw new Error('Media tidak ditemukan.');
+                throw new Error(`Gagal mengakses server (kode: ${response.status}, pesan: ${errorText})`);
+            }
+
+            const data = await response.json();
+            if (!data || !data.result || (!data.result.image.length && !data.result.video.length)) {
+                throw new Error('Data media tidak ditemukan atau kosong.');
+            }
+
+            console.log('Fetch successful:', data);
+            displayResults(data);
+            break;
+        } catch (error) {
+            attempt++;
+            if (attempt > maxRetries) {
+                let message = 'Terjadi kesalahan. Coba lagi nanti.';
+                if (error.name === 'AbortError') {
+                    message = 'Permintaan terlalu lama! Pastikan koneksi internet stabil.';
+                } else if (error.message.includes('Media tidak ditemukan')) {
+                    message = 'Media tidak ditemukan atau tidak didukung. Pastikan URL valid dan media publik.';
+                } else {
+                    console.error(`Attempt ${attempt} failed:`, error.message, error.stack);
+                    message = `Gagal mengambil data: ${error.message}`;
+                }
+                showError(message);
+            } else {
+                console.warn(`Retrying request (${attempt}/${maxRetries})...`);
+                await new Promise(resolve => setTimeout(resolve, 2000));
+            }
+        } finally {
+            if (attempt > maxRetries || attempt === 0) hideLoading();
+        }
+    }
+});
+
+        document.getElementById('pasteBtn').addEventListener('click', async () => {
+            try {
+                const text = await navigator.clipboard.readText();
+                document.getElementById('instagramUrl').value = text;
+                document.getElementById('instagramUrl').focus();
+            } catch (error) {
+                showError('Gagal menempel dari clipboard');
+            }
+        });
+
+        // Donation Popup Logic
+        const donateModal = document.getElementById('donateModal');
+        const donateBtn = document.getElementById('donateBtn');
+        const closeDonateBtn = document.getElementById('closeDonateBtn');
+        const qrDownloadBtn = document.getElementById('qrDownloadBtn');
+
+        donateBtn.addEventListener('click', () => {
+            donateModal.classList.add('show');
+        });
+
+        closeDonateBtn.addEventListener('click', () => {
+            donateModal.classList.remove('show');
+        });
+
+        qrDownloadBtn.addEventListener('click', downloadQRCode);
+
+        // Close popup when clicking outside
+        donateModal.addEventListener('click', (e) => {
+            if (e.target === donateModal) {
+                donateModal.classList.remove('show');
+            }
+        });
+
+        // Close popup with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && donateModal.classList.contains('show')) {
+                donateModal.classList.remove('show');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.target.matches('.download-btn, .download-link, .paste-btn, .donate-btn, .close-btn, .qr-download-btn')) {
+                const ripple = document.createElement('span');
+                const rect = e.target.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    background: rgba(255,255,255,0.3);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ripple 0.3s ease-out;
+                    pointer-events: none;
+                `;
+                e.target.style.position = 'relative';
+                e.target.style.overflow = 'hidden';
+                e.target.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 300);
+            }
+        });
+
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = `
+            @keyframes ripple {
+                to { transform: scale(2); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+        window.addEventListener('resize', () => {
+            createParticles();
+        });
+    </script>
+
+    <script>
+        window.addEventListener("load", function() {
+            const loader = document.getElementById("loader");
+            setTimeout(() => {
+                loader.style.transition = "opacity 0.3s ease";
+                loader.style.opacity = 0;
+                setTimeout(() => {
+                    loader.style.display = "none";
+                }, 300);
+            }, 1000);
+        });
+
+       const words = ["instadl", "berkualitas", "cepat", "ringan", "no iklan"];
+        let i = 0;
+
+        function changeWord() {
+            document.getElementById("txt-run").textContent = words[i];
+            i = (i + 1) % words.length;
+        }
+
+        changeWord();
+        setInterval(changeWord, 1000);
+    </script>
+</body>
+</html>

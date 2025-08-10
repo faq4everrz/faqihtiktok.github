@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZhDown -zannmods</title>
+  <!-- Google Fonts (Poppins) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1185525742128830"
+     crossorigin="anonymous"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1e3a8a, #6b7280);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #ffffff;
+    }
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+    .navbar .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .navbar .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .navbar .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 400;
+      transition: color 0.3s ease;
+    }
+    .navbar .nav-links a:hover {
+      color: #bfdbfe;
+    }
+    .navbar .hamburger {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #ffffff;
+    }
+    /* Welcome Section */
+    section.welcome {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 5rem 2rem 2rem;
+    }
+    .welcome-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 2rem;
+      max-width: 700px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+    .welcome-card h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      animation: fadeIn 1s ease-out forwards;
+    }
+    .welcome-card p {
+      font-size: 1.2rem;
+      font-weight: 300;
+      margin-bottom: 2rem;
+      animation: fadeIn 1s ease-out 0.2s forwards;
+      opacity: 0;
+    }
+    .button-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      animation: slideIn 1s ease-out 0.4s forwards;
+      opacity: 0;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 400;
+      color: #ffffff;
+      background: #2563eb;
+      border: none;
+      border-radius: 24px;
+      text-decoration: none;
+      transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      background: #1e40af;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+    /* CSS Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Responsif untuk mobile */
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 1rem;
+      }
+      .navbar .logo {
+        font-size: 1.2rem;
+      }
+      .navbar .nav-links {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem;
+      }
+      .navbar .nav-links.active {
+        display: flex;
+      }
+      .navbar .hamburger {
+        display: block;
+      }
+      .welcome-card {
+        padding: 1.5rem;
+      }
+      .welcome-card h1 {
+        font-size: 2rem;
+      }
+      .welcome-card p {
+        font-size: 1rem;
+      }
+      .btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+      }
+    }
+    @media (min-width: 641px) {
+      .button-container {
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
+     .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            padding: 24px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid #e5e7eb;
+            margin-bottom: 16px;
+            object-fit: cover;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #e3e9f9;
+            margin-bottom: 10px;
+        }
+
+        .card-description {
+            color: #cfd4dc;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .dropdown-button {
+            width: 100%;
+            background: linear-gradient(to right, #3b82f6, #2563eb);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .dropdown-button:hover {
+            background: linear-gradient(to right, #2563eb, #1e40af);
+            transform: scale(1.02);
+        }
+
+        .dropdown-icon {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown-icon.rotate {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            display: none;
+            width: 100%;
+            background: #f8fafc;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 16px;
+            margin-top: 10px;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-menu ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .dropdown-menu li {
+            font-size: 14px;
+            color: #1f2937;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        .dropdown-menu li:last-child {
+            margin-bottom: 0;
+        }
+
+        .dropdown-menu li span {
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsif untuk layar kecil */
+        @media (max-width: 600px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .card {
+                padding: 16px;
+            }
+
+            .card-title {
+                font-size: 18px;
+            }
+
+            .card-description {
+                font-size: 13px;
+            }
+
+            .dropdown-button {
+                font-size: 13px;
+                padding: 8px 12px;
+            }
+
+            .dropdown-menu li {
+                font-size: 13px;
+            }
+        }
+
+        /* Penyesuaian untuk layar besar */
+        @media (min-width: 768px) {
+            .card {
+                padding: 20px;
+            }
+
+            .card-title {
+                font-size: 22px;
+            }
+        }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/" class="logo">Downloader</a>
+    <div class="nav-links">
+      <a href="/tiktok.html">TikTok Downloader</a>
+      <a href="/instagram.html">Instagram Downloader</a>
+    </div>
+    <div class="hamburger">☰</div>
+  </nav>
+  <!-- Welcome Section -->
+  <section class="welcome">
+    <div class="welcome-card">
+      <h1>Selamat Datang</h1>
+      <p>Unduh video, gambar, atau audio dari TikTok dan Instagram dengan cepat dan mudah!</p>
+      <div class="button-container">
+        <a href="/tiktok.html" class="btn">TikTok Downloader</a>
+        <a href="/instagram.html" class="btn">Instagram Downloader</a>
+      </div>
+    </div>
+  </section>
+  <section class="welcome">
+   <div class="container">
+        <!-- Card 1 -->
+        <div class="card">
+           
+            <h2 class="card-title">Informasi Dev</h2>
+            <p class="card-description">Informasi dev website kamii</p>
+            <div>
+                <button class="dropdown-button" onclick="toggleDropdown('dropdownMenu1', 'dropdownIcon1')">
+                    <span>Lihat Detail</span>
+                    <svg id="dropdownIcon1" class="dropdown-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div id="dropdownMenu1" class="dropdown-menu">
+                    <ul>
+                        <li><span>Nama:</span> Ahmad Fauzan</li>
+                        <li><span>Email:</span> fauzan.official950@gmail.com</li>
+                        <li><span>Status:</span> Sekolah</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+           
+            <h2 class="card-title">Informasi Web</h2>
+            <p class="card-description">Informasi website kami.</p>
+            <div>
+                <button class="dropdown-button" onclick="toggleDropdown('dropdownMenu2', 'dropdownIcon2')">
+                    <span>Lihat Detail</span>
+                    <svg id="dropdownIcon2" class="dropdown-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div id="dropdownMenu2" class="dropdown-menu">
+                    <ul>
+                        <li><span>Name Dev:</span> ZannMods</li>
+                        <li><span>Backend:</span> nodejs</li>
+                        <li><span>server:</span> Vercel</li>
+                        <li><span>rilis:</span>2025 juli</li>
+                       
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+         
+            <h2 class="card-title">Informasi Fauzan</h2>
+            <p class="card-description">Informasi detail.</p>
+            <div>
+                <button class="dropdown-button" onclick="toggleDropdown('dropdownMenu3', 'dropdownIcon3')">
+                    <span>Lihat Detail</span>
+                    <svg id="dropdownIcon3" class="dropdown-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div id="dropdownMenu3" class="dropdown-menu">
+                    <ul>
+                        <li><span>Nama Panggilan:</span> Zannmods</li>
+                        <li><span>status:</span> dah punya</li>
+                        <li><span>Bagian:</span> FULL STACK DEV</li>
+                      
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  </section>
+  <script>
+    // JavaScript untuk toggle hamburger menu di mobile
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+    // Efek klik pada tombol
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+          btn.style.transform = 'scale(1)';
+        }, 100);
+      });
+    });
+  </script>
+  <script>
+        function toggleDropdown(menuId, iconId) {
+            const menu = document.getElementById(menuId);
+            const icon = document.getElementById(iconId);
+            menu.classList.toggle('show');
+            icon.classList.toggle('rotate');
+        }
+    </script>
+</body>
+</html>
